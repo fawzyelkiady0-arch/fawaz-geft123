@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحمك الله 🤍</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#0f0f0f,#1c1c1c);
+  color:#eee;
+  text-align:center;
+}
+
+/* شاشة الدخول */
+#lock{
+  position:fixed;
+  inset:0;
+  background:#0f0f0f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.lock-box{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:360px;
+}
+
+.lock-box h2{
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.lock-box p{
+  opacity:.8;
+  font-size:14px;
+}
+
+.lock-box input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  margin-top:15px;
+  text-align:center;
+  font-size:16px;
+}
+
+.lock-box button{
+  margin-top:15px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:12px;
+  background:#444;
+  color:#fff;
+  font-size:16px;
+}
+
+/* المحتوى */
+#content{
+  display:none;
+  padding:30px 20px;
+}
+
+.symbol{
+  font-size:70px;
+  cursor:pointer;
+  opacity:.9;
+}
+
+.hint{
+  margin-top:10px;
+  opacity:.7;
+}
+
+/* صندوق الدعاء */
+#box{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.inner{
+  background:#111;
+  border-radius:20px;
+  padding:20px;
+  width:95%;
+  max-width:700px;
+}
+
+.media{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.media img,
+.media video{
+  width:100%;
+  max-width:48%;
+  border-radius:15px;
+}
+
+.duaa{
+  margin-top:15px;
+  line-height:1.9;
+  font-size:15px;
+  text-align:right;
+  opacity:.9;
+}
+
+.inner button{
+  margin-top:15px;
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:12px;
+  background:#444;
+  color:#fff;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الدخول -->
+<div id="lock">
+  <div class="lock-box">
+    <h2>﴿ إنا لله وإنا إليه راجعون ﴾</h2>
+    <p>نسأل الله الرحمة والمغفرة</p>
+    <input type="password" id="pass" placeholder="اكتب الاسم للرحمة والدعاء">
+    <button onclick="unlock()">الدخول للدعاء 🤍</button>
+  </div>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+  <div class="symbol" onclick="openBox()">🕊️</div>
+  <div class="hint">اضغط لقراءة الدعاء</div>
+</div>
+
+<!-- صندوق الدعاء -->
+<div id="box">
+  <div class="inner">
+
+    <div class="media">
+      <img src="adam.jpg" alt="رحمه الله">
+      <video src="adam.mp4" controls></video>
+    </div>
+
+    <div class="duaa">
+      اللهم ارحم عبدك الصغير آدم  
+      واغفر له، واجعل قبره روضة من رياض الجنة 🤍  
+
+      اللهم اجعله شفيعًا لأهله  
+      واربط على قلوبهم،  
+      وأنزل عليهم الصبر والسلوان  
+
+      اللهم اجعل فراقه رفعة له  
+      ونورًا في قبره  
+      وراحةً له من همّ الدنيا 🌙  
+
+      إن العين لتدمع  
+      والقلب ليحزن  
+      وإنا على فراقك لمحزونون  
+      ولا نقول إلا ما يرضي ربنا 🤲
+    </div>
+
+    <button onclick="closeBox()">رجوع</button>
+
+  </div>
+</div>
+
+<script>
+function unlock(){
+  if(document.getElementById("pass").value==="ادم"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").style.display="block";
+  }else{
+    alert("حاول تاني للدعاء 🤍");
+  }
+}
+
+function openBox(){
+  document.getElementById("box").style.display="flex";
+}
+
+function closeBox(){
+  document.getElementById("box").style.display="none";
+}
+</script>
+
+</body>
+</html>
